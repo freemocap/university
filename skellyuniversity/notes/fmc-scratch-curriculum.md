@@ -1,6 +1,6 @@
 ## 100 Level - Intro Beginner Tutorial (loose metrics, re: reprojection error, and other analyses)
 1000 - overview - what is (free) mocap? 
-1001 - Baby's first skeleton - Single camera Recordin- delivereable: single camera recording-folder zip file, check: person detectable, tracks reasonably smooth (specify desk or full-body)
+1001 - Baby's first skeleton - Single camera Recording - deliverable: single camera recording-folder zip file, check: person detectable, tracks reasonably smooth (specify desk or full-body)
 1002 - calibration  - calibration recording folder zip file 
 1003 - multi-camera recording and processing - recording folder zip file
 1004 - exploring data output and blender visualization - polished blend file 
@@ -20,11 +20,11 @@ Extra Credit 2 - blender rendered .mp4
 
 3000 - Overview (Choose your adventure! if you liked this bit, you might want that path kinda quiz, bot chat)
 
-### 3100 - Technology (delivarables: quiz and bot chat unless otherwise specified)
+### 3100 - Technology (deliverables: quiz and bot chat unless otherwise specified)
 3100 - Tech branch Overview - basic sub-skelly architecture
 3101 - SkellyCam and Cameras (del, timestamp report, timestamps analysis, bot chat)
 3102 - SkellyTracker and Computer Vision (del: SkellyTracker raw output thin, quiz on ABC, bot chat)
-3103 - SkellyForge and Computation Geometry (del: Calibration and analysis soething or another, quiz, bot chat)
+3103 - SkellyForge and Computational Geometry (del: Calibration and analysis something or another, quiz, bot chat)
 3104 - SkellyBlender and 3d Animation (del: Some kinda blender thing, quiz, bot chat)
 
 ### 3200 - Science
@@ -41,11 +41,11 @@ Extra Credit 2 - blender rendered .mp4
 3215 - Gait data (del: recording of similar thing on themselves)
 
 #### 3220 - Neuroscience
-3220 - Neuroscience Overview (Perceptuo-motor contro)
-3221 - Sensory-motor Heirarchy and the Perception Action cycle (Warren 2006)
+3220 - Neuroscience Overview (Perceptuo-motor control)
+3221 - Sensory-motor Hierarchy and the Perception Action cycle (Warren 2006)
 etc ... 
 Someday, eye tracking sub-path, gait analysis subpath, etc too 
 
 
 ### 3300 - Art
-Animation and Video Game design subpaths - I dont know wnough about either of those. Need to flesh those out, check in with experts and stuff
+Animation and Video Game design subpaths - I dont know enough about either of those. Need to flesh those out, check in with experts and stuff
