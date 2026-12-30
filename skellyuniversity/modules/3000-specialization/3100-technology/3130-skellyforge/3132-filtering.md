@@ -1,46 +1,33 @@
 ---
-title: "3132 - Filtering & Interpolation"
+title: "3132 - Filtering"
 module_id: "3132"
 level: 3130
 track: technology
 ---
 
-# 3132 - Filtering & Interpolation
+# 3132 - Filtering, Rigidification & Stage Observability
 
 ```{note}
-This module covers signal processing techniques for cleaning motion capture data.
+Separate generic time-series smoothing from anatomical rigid-body constraints, match filter causality to real-time vs. post-hoc execution, and emit inspectable observables at every stage.
 ```
 
 ## Learning Objectives
 
-- Understand filtering techniques for motion data
-- Learn interpolation methods for gap-filling
-- Apply appropriate parameters for different movements
-- Evaluate filter effects on data quality
+- Contrast **causal real-time filtering (One-Euro)** with **non-causal post-hoc filtering (zero-lag Butterworth)**
+- Separate **data-agnostic cleaning** (gap fill, low-pass filter) from **data-aware anatomical cleaning** (rigidification, virtual landmarks)
+- Design **stage observables** (*"show me if it worked"*) so every processing pass leaves verifiable diagnostics
 
-## Topics Covered
+## Causal vs. Non-Causal Filtering (`STdTP3u3E28 @ 00:32:24`)
 
-- Butterworth low-pass filtering
-- Filter order and cutoff frequency selection
-- Gap detection in time series
-- Linear and spline interpolation
-- Handling extended gaps
-- Before/after comparison techniques
-- Parameter selection guidelines
+- **Real-time (causal):** Only past and current frames exist; adaptive causal filters like the **One-Euro filter** trade slight lag during velocity transitions for low-latency responsiveness.
+- **Post-hoc (non-causal):** The full recording is already on disk, enabling **forward-backward Butterworth filtering (`filtfilt`)** that removes high-frequency jitter with **zero phase shift**—essential for accurate timing of gait events and ballistic jump takeoff.
 
-## Prerequisites
+## Rigidification & Stage Observability
 
-- Completed [3131 - Multi-View Triangulation](./3131-triangulation.md)
-- Basic signal processing concepts
+Raw triangulated markers still drift independently in bone length frame-to-frame (`JKN0nhn5-s8 @ 00:42:26`). **Rigidification** fits consistent subject-specific segment lengths across frames (`GZl0apGwnxY @ 00:53:27`) before computing Winter-anthropometry COM and joint angles.
 
-## Deliverable
+Every stage in SkellyForge follows FreeMoCap's observability invariant (`FryuMnOwOvU @ 01:22:42`): *"I don't really care how you did it—just show me if it worked."* Emit before/after residuals, gap-fill counts, and reprojection histograms so failures are never silent.
 
-**Filtering comparison report**
+## Next Steps
 
-Process the same data with different filter settings:
-- Compare multiple cutoff frequencies
-- Document effects on different body parts
-- Identify optimal parameters for your data
-- Visualize before/after results
-
-**Bot chat** discussing filter parameter selection.
+Continue to [3133 - Configuration](./3133-configuration.md).

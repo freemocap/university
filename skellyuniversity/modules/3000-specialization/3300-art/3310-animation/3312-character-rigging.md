@@ -2,45 +2,27 @@
 title: "3312 - Character Rigging"
 module_id: "3312"
 level: 3310
-track: art
+track: art/animation
 ---
 
-# 3312 - Character Rigging
+# 3312 - Character Rigging for FreeMoCap
 
 ```{note}
-This module covers creating animation-ready character rigs that can receive motion capture data.
+Prepare clean humanoid and stylized character rigs in Blender (Rigify, Mixamo, VRM) so FreeMoCap skeletal rotations transfer smoothly without shoulder collapse or knee flips.
 ```
 
 ## Learning Objectives
 
-- Understand character rig structure and hierarchy
-- Create rigs compatible with motion capture
-- Use Blender's Rigify auto-rigging system
-- Prepare rigs for retargeting
+- Align character rest poses (T-pose / A-pose), bone roll axes, and root height cleanly
+- Understand why limb-proportion mismatches between actor and stylized character affect root motion and ground contact
+- Configure clean FK/IK switching so artists can override hand/foot contacts after retargeting
 
-## Topics Covered
+## Rig Readiness Checklist
 
-- Armature structure for animation
-- Bone naming conventions
-- Weight painting basics
-- Rigify auto-rigging in Blender
-- Control bones vs deform bones
-- IK vs FK considerations for mocap
-- T-pose and rest pose setup
-- Rig testing and validation
+- **Clean world scale & transforms:** Apply `Ctrl+A` (Scale & Rotation) on meshes and armatures in SI meters before retargeting.
+- **Consistent bone hierarchy & pole vectors:** Verify elbow and knee pole targets point naturally backward/forward so IK chains never snap abruptly during full extension.
+- **Root-motion separation:** Keep a dedicated ground-projected `Root` bone below the pelvis (`Hips`) for clean walking loops and game-engine locomotion.
 
-## Prerequisites
+## Next Steps
 
-- Completed [3311 - Mocap Cleanup & Polish](./3311-mocap-cleanup.md)
-
-## Deliverable
-
-**Rigged character**
-
-Create or modify a character rig suitable for mocap:
-- Proper bone hierarchy
-- T-pose ready
-- Weight painted mesh
-- Documentation of rig structure
-
-**Bot chat** discussing rigging decisions for mocap compatibility.
+Continue to [3313 - Retargeting](./3313-retargeting.md).

@@ -2,60 +2,31 @@
 title: "3324 - Real-Time Applications"
 module_id: "3324"
 level: 3320
-track: art
+track: art/gamedev
 ---
 
-# 3324 - Real-Time Applications
+# 3324 - Real-Time Streaming & Interactive Applications
 
 ```{note}
-This module covers real-time motion capture applications including VTubing and live performance.
+Connect FreeMoCap v2's real-time 3D reconstruction stream directly into live avatars, interactive installations, VTubing/VMC pipelines, and game engines—understanding causal latency vs. smoothness tradeoffs.
 ```
 
 ## Learning Objectives
 
-- Understand real-time mocap requirements
-- Set up live character animation
-- Explore VTubing and streaming applications
-- Create interactive performance systems
+- Consume FreeMoCap v2's **self-describing WebSocket/CBOR 3D stream** without fragile stateful decoding (`kkj2Ba7TcHY @ 00:10:31`)
+- Understand the **real-time vs. post-hoc tradeoff**: causal One-Euro filtering & GPU RTMPose for live responsiveness while full-rate video records simultaneously for post-hoc polish (`VJrwao11HwA @ 00:34:28`, `STdTP3u3E28 @ 00:32:24`)
+- Design resilient interactive clients that tolerate dropped network frames gracefully (`read-latest` semantics)
 
-## Topics Covered
+## Live Streaming Architecture Tips
 
-- Real-time mocap pipeline considerations
-- Latency optimization
-- VTubing basics
-- OBS integration for streaming
-- Live performance setups
-- Audience interaction possibilities
-- Multi-person real-time capture
-- Face and hand tracking for VTubing
-
-## Applications
-
-- **VTubing**: Stream as an animated character
-- **Live Performance**: Dance, theater, interactive art
-- **Presentations**: Animated avatar presentations
-- **Interactive Installations**: Responsive character displays
-
-## Prerequisites
-
-- Completed [3323 - Unreal & Unity Integration](./3323-unreal-unity.md)
+1. **Always consume `read-latest`:** In live interactive apps, rendering the *newest* 3D skeleton frame immediately matters far more than queuing old frames—never let a slow frame accumulate lag.
+2. **Tune One-Euro parameters for your feel:** Lower `min_cutoff` smooths idle micro-jitter (great for VTubing/standing avatars), while higher `beta` keeps fast punches, dances, or gestures snappy with minimal lag.
+3. **Keep recording full-rate video in the background:** FreeMoCap v2 lets you drive a live preview *and* save full-resolution video simultaneously, so if you nail a killer take during a live session you can reprocess it post hoc with zero-lag Butterworth filtering for final cinematics.
 
 ## Deliverable
 
-**Real-time character demo**
+**Game-Engine Clip or Live Prototype:** Import at least two clean FreeMoCap animations into Godot, Unreal, or Unity (or drive a live avatar from FreeMoCap v2's WebSocket stream) and record a short demo clip.
 
-Create a real-time animated character setup:
-- Live mocap input (can use recorded video processed in real-time)
-- Character responds to movement
-- Documentation of setup and latency
+## 🎉 3300 Art Track Complete!
 
-**Bot chat** discussing real-time application possibilities.
-
-## 🎉 Video Game Design Sub-Path Complete!
-
-Congratulations on completing the Video Game Design specialization! You now have skills to create motion capture driven characters for games and real-time applications.
-
-Consider:
-- Creating a game demo or VTuber setup
-- Exploring the Animation sub-path for offline rendering skills
-- Contributing to FreeMoCap's gaming community
+Congratulations on completing the **Art & Game Dev Track**! Share your creations in the FreeMoCap Discord community—and consider contributing rigs, shaders, or example scenes back to FreeMoCap University.

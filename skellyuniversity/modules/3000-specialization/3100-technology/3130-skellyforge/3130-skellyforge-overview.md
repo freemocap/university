@@ -5,49 +5,32 @@ level: 3130
 track: technology
 ---
 
-# 3130 - SkellyForge: Overview
+# 3130 - SkellyForge: 3D Geometry, Generic Skeletons & Biomechanics
 
 ```{note}
-SkellyForge handles post-processing of motion capture data including filtering, interpolation, and 3D reconstruction.
+SkellyForge owns all truth-preserving 3D computational geometry in FreeMoCap—calibration, triangulation, anatomical landmark definitions, filtering, rigidification, and biomechanical outputs—without ever importing Core or SkellyTracker.
 ```
 
 ## Learning Objectives
 
-- Understand SkellyForge's role in the FreeMoCap pipeline
-- Learn about data post-processing workflows
-- Explore filtering and interpolation techniques
-- Understand the GUI-based parameter tuning
+- Understand SkellyForge's standalone boundary and why v2 cleanly separated 3D geometry from Core and the Blender add-on
+- Distinguish **data-agnostic signal cleaning** from **data-aware anatomical modeling**
+- Explain FreeMoCap's core mathematical stance: **deterministic computation over learned hallucination**
 
-## What is SkellyForge?
+## Why SkellyForge Was Refactored for Standalone Use
 
-SkellyForge provides:
-- Data filtering (butterworth, etc.)
-- Gap interpolation for missing data
-- 3D triangulation from 2D points
-- GUI for interactive parameter tuning
-- TOML-based configuration
+In FreeMoCap v1, SkellyForge had limited standalone utility because data splitting/exporting lived in Core (`WoqeG2nS8UM @ 00:18:50`) and kinematic calculations bled into the Blender add-on (`eVjpWXhVy-c @ 00:56:31`). In FreeMoCap v2, **SkellyForge** owns the entire deterministic 3D pipeline end-to-end:
+- Camera calibration & bundle adjustment (independent of unmaintained `aniposelib`)
+- Multi-view 3D triangulation & reprojection-error diagnostics
+- Generic skeleton definitions (anatomical landmarks in segment local frames)
+- Gap-filling, Butterworth filtering, rigidification, and Winter-anthropometry biomechanics
 
-## Sub-Path Modules
+## Sub-Track Modules
 
-| Module | Title | Focus |
-|--------|-------|-------|
-| 3130 | Overview | Architecture and concepts |
-| 3131 | Triangulation | Multi-view 3D reconstruction |
-| 3132 | Filtering & Interpolation | Signal processing, gap filling |
-| 3133 | Configuration & GUI | Parameter tuning, TOML config |
+- [3131 - Multi-View Triangulation & Reprojection Verification](./3131-triangulation.md)
+- [3132 - Filtering, Rigidification & Stage Observability](./3132-filtering.md)
+- [3133 - Skeleton Definitions & Configuration](./3133-configuration.md)
 
-## Prerequisites
+## Next Steps
 
-- Completed [3100 - Technology Track Overview](../3100-tech-overview.md)
-- Python programming experience
-- Basic signal processing concepts helpful
-
-## Deliverable
-
-**Quiz and Bot chat**
-
-Demonstrate understanding of SkellyForge's role in post-processing.
-
-```{seealso}
-- [SkellyForge Repository](https://github.com/freemocap/skellyforge)
-```
+Begin with [3131 - Triangulation](./3131-triangulation.md).

@@ -1,45 +1,27 @@
 ---
-title: "3142 - Armatures & Animation"
+title: "3142 - Armatures"
 module_id: "3142"
 level: 3140
 track: technology
 ---
 
-# 3142 - Armatures & Animation
+# 3142 - Armatures, Bones & Coordinate Alignment in Blender
 
 ```{note}
-This module covers armature creation and animation data handling in Blender.
+Map FreeMoCap's 3D landmarks and segment quaternions onto Blender armatures, preserve anatomical bone orientations, and verify world-origin alignment (`4×4` ground transforms).
 ```
 
 ## Learning Objectives
 
-- Understand Blender armature structure
-- Create bone hierarchies programmatically
-- Work with animation data (F-curves, keyframes)
-- Apply motion capture data to armatures
+- Distinguish raw point-cloud empties (scientific inspection) from constrained hierarchical **Armatures** (animation & retargeting)
+- Apply `4×4` world-origin alignment transforms cleanly when inspecting unaligned or ground-plane-aligned sessions (`-BW9weOyG4A @ 01:01:14`)
+- Preserve consistent bone roll, rest-pose hierarchy, and constraint stability for downstream character retargeting
 
-## Topics Covered
+## From 3D Landmarks to Clean Armatures
 
-- Armature data structure
-- Edit mode vs pose mode
-- Bone relationships and parenting
-- Bone constraints
-- Animation curves (F-curves)
-- Keyframe insertion and manipulation
-- Motion capture data to Blender animation
-- T-pose and rest pose considerations
+- **Point-cloud empties:** Directly visualize every triangulated landmark and the Winter-weighted Center of Mass without introducing IK/constraint bias—ideal for scientific verification against calibrated camera planes.
+- **Hierarchical armatures:** Drive bone heads, tails, and local segment rotations from FreeMoCap's rigidified segments and quaternions stored in v2 Parquet outputs, allowing smooth baking onto standard rigs (Rigify, Mixamo, VRM humanoid skeletons).
 
-## Prerequisites
+## Next Steps
 
-- Completed [3141 - Blender Python API](./3141-blender-api.md)
-
-## Deliverable
-
-**Armature creation script**
-
-Create a Python script that:
-- Builds an armature programmatically
-- Adds animation data
-- Demonstrates bone hierarchy concepts
-
-**Bot chat** discussing armature and animation concepts.
+Continue to [3143 - Export Pipelines](./3143-export-pipelines.md).

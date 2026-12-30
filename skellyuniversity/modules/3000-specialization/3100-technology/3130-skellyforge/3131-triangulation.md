@@ -1,47 +1,33 @@
 ---
-title: "3131 - Multi-View Triangulation"
+title: "3131 - Triangulation"
 module_id: "3131"
 level: 3130
 track: technology
 ---
 
-# 3131 - Multi-View Triangulation
+# 3131 - Multi-View Triangulation & Geometric Outlier Rejection
 
 ```{note}
-This module covers the mathematics and implementation of 3D reconstruction from multiple camera views.
+Turn calibrated 2D rays into metric 3D coordinates using projective geometry—rejecting corrupted 2D views via reprojection error instead of unreliable neural-network confidence scores.
 ```
 
 ## Learning Objectives
 
-- Understand multi-view geometry fundamentals
-- Learn triangulation algorithms
-- Work with camera matrices and calibration data
-- Analyze reprojection error
+- Formulate multi-view linear triangulation (DLT / SVD) from calibrated camera projection matrices
+- Explain why narrow inter-camera angles amplify 2D pixel noise into large 3D depth error
+- Implement geometric outlier rejection via **3D→2D reprojection error**
+- Understand how candidate triangulation permutations catch shuffled USB camera IDs
 
-## Topics Covered
+## Computation Over Inference (`eVjpWXhVy-c @ 00:47:03`)
 
-- Epipolar geometry basics
-- Camera projection matrices
-- Direct Linear Transform (DLT) triangulation
-- Reprojection error calculation
-- Handling outliers and noise
-- Anipose-based calibration integration
-- Coordinate system transformations
+Given a 2D pixel observation `(u_i, v_i)` in camera `i` with solved projection matrix `P_i = K_i [R_i | t_i]`, each view defines a 3D ray through the capture volume. Intersecting rays from `>= 2` views via Direct Linear Transform (DLT / SVD) yields the 3D point `X` minimizing algebraic error—a **purely deterministic, truth-preserving calculation** with zero learned motion hallucination.
 
-## Prerequisites
+## Why Reprojection Error Beats 2D Confidence (`8G7x-bu2v9c @ 00:39:34`, `FryuMnOwOvU @ 00:42:41`)
 
-- Completed [3130 - SkellyForge Overview](./3130-skellyforge-overview.md)
-- Linear algebra fundamentals
-- Matrix operations with NumPy
+Projecting a triangulated 3D point `X` back through every camera matrix `P_i` produces predicted pixels `(û_i, v̂_i)`. The pixel distance `||(u_i, v_i) - (û_i, v̂_i)||` is the **reprojection error**:
+- If 3 cameras agree tightly and 1 camera hallucinated a wrist onto the background (even with `0.95` neural confidence!), the outlier camera immediately stands out with huge reprojection error and can be excluded cleanly.
+- The same geometric check rescues reboot-shuffled USB cameras by testing candidate camera-to-calibration permutations and picking the lowest-reprojection-error match (`kkj2Ba7TcHY @ 00:28:41`).
 
-## Deliverable
+## Next Steps
 
-**Triangulation analysis**
-
-Analyze a calibrated recording:
-- Extract camera matrices
-- Manually triangulate sample points
-- Calculate and interpret reprojection errors
-- Document the reconstruction quality
-
-**Bot chat** discussing multi-view geometry concepts.
+Continue to [3132 - Filtering & Rigidification](./3132-filtering.md).

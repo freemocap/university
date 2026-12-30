@@ -1,48 +1,36 @@
 ---
-title: "3133 - Configuration & GUI"
+title: "3133 - Configuration"
 module_id: "3133"
 level: 3130
 track: technology
 ---
 
-# 3133 - Configuration & GUI
+# 3133 - Generic Skeleton Definitions & Validation Harnesses
 
 ```{note}
-This module covers SkellyForge's configuration system and GUI for interactive parameter tuning.
+How SkellyForge defines anatomical models independently of any 2D tracker—supporting humans, prosthetics, and animals—and validates every mathematical change against reference and Qualisys ground-truth datasets.
 ```
 
 ## Learning Objectives
 
-- Understand TOML-based configuration
-- Use the SkellyForge GUI for parameter tuning
-- Create and manage processing presets
-- Integrate SkellyForge into custom workflows
+- Structure declarative anatomical skeleton definitions (segments, local-frame landmarks, parent-child topology, anthropometric mass ratios)
+- Adapt skeleton definitions cleanly for non-human or prosthetic biomechanics
+- Validate SkellyForge changes against `freemocap_test_data`, `freemocap_sample_data`, and Qualisys ground-truth benchmarks
 
-## Topics Covered
+## Generic Skeleton Definitions (`skellyforge/definitions/`)
 
-- TOML configuration file structure
-- GUI components and controls
-- Real-time preview of processing effects
-- Saving and loading presets
-- Command-line interface usage
-- Programmatic API usage
-- Custom processing pipelines
+Because landmarks are defined as static anatomical points in each segment's local coordinate frame (`kkj2Ba7TcHY @ 00:21:28`), SkellyForge is not hard-coded to MediaPipe's 33-point human layout. Swapping or defining a new anatomical model—whether a full human clinical gait model, a prosthetic limb configuration, or a quadruped rigid-body skeleton for a cat (`BfF_z4Jpruk @ 00:33:27`)—requires data definitions rather than rewriting triangulation math.
 
-## Prerequisites
+## Ground-Truth Regression Testing (`kkj2Ba7TcHY @ 00:04:27`)
 
-- Completed [3132 - Filtering & Interpolation](./3132-filtering.md)
+FreeMoCap validates pipeline changes at two levels:
+1. **Fast canonical reference recordings:** `freemocap_test_data` (222 frames @ 6 fps) and `freemocap_sample_data` (1,108 frames @ 30 fps) via `poe test-reference`.
+2. **Clinical ground-truth baselines:** Folding Aaron Cherian's simultaneous **Qualisys** treadmill and posture recordings into automated validation harnesses so refactors prove they preserve or improve real empirical accuracy.
 
 ## Deliverable
 
-**Custom configuration preset**
-
-Create a TOML configuration preset for a specific use case:
-- Document parameter choices
-- Test on sample data
-- Compare with default settings
-
-**Bot chat** demonstrating understanding of configuration options.
+**Calibration & Rigidification Audit + Bot Chat:** Run SkellyForge standalone on `freemocap_test_data`, inspect segment-length variance pre- vs. post-rigidification, and explain how ground-truth regression catches silent accuracy regressions.
 
 ## 🎉 SkellyForge Sub-Path Complete!
 
-Congratulations on completing the SkellyForge specialization! Consider contributing to the SkellyForge repository or exploring other sub-paths.
+Continue to [3140 - SkellyBlender Overview](../3140-skellyblender/3140-skellyblender-overview.md).

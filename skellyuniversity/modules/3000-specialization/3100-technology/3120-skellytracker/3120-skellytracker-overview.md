@@ -5,50 +5,33 @@ level: 3120
 track: technology
 ---
 
-# 3120 - SkellyTracker: Overview
+# 3120 - SkellyTracker: Standalone 2D Detection & Landmark Mapping
 
 ```{note}
-SkellyTracker is the pose estimation backend for FreeMoCap, providing a unified API for multiple tracking backends.
+SkellyTracker isolates stochastic machine learning strictly to visually verifiable 2D detection—enforcing a detector-agnostic contract so MediaPipe, RTMPose, ViTPose, DeepLabCut, and future models hot-swap cleanly without touching 3D geometry.
 ```
 
 ## Learning Objectives
 
-- Understand SkellyTracker's role in the FreeMoCap pipeline
-- Learn about the tracker abstraction pattern
-- Explore available pose estimation backends
-- Understand 2D keypoint detection fundamentals
+- Distinguish **keypoints** (raw detector outputs owned by SkellyTracker) from **mappings** (rules translating keypoints into named anatomical landmarks) and **landmarks** (3D local-frame anatomical model points owned by SkellyForge)
+- Explain why FreeMoCap v2 removes hard MediaPipe lock-in while preserving a **non-negotiable CPU-only option**
+- Understand how SkellyTracker generalizes natively to prosthetics and non-human animal motion capture
 
-## What is SkellyTracker?
+## The Keypoint → Mapping → Landmark Ontology (`kkj2Ba7TcHY @ 00:21:28`)
 
-SkellyTracker provides:
-- Unified API for multiple pose estimation backends
-- Support for MediaPipe, YOLO, and other trackers
-- BaseTracker abstract class for extensibility
-- Image, video, and webcam processing
-- Consistent output format across trackers
+A critical FreeMoCap v2 architectural boundary separates 2D computer vision from 3D biomechanics:
+- **Keypoint (`skellytracker`):** Raw 2D pixel output emitted by a neural pose model (e.g., COCO-17 index `9`, MediaPipe index `15`, or a custom DeepLabCut label).
+- **Mapping (`skellytracker`):** Explicit rules converting raw model keypoints into named anatomical observations.
+- **Landmark (`skellyforge`):** A static anatomical feature defined in a 3D skeletal segment's local coordinate frame.
 
-## Sub-Path Modules
+Keeping this contract crisp lets any new 2D tracker plug into FreeMoCap—and lets **SkellyTracker run 100% standalone** without importing Core, SkellyCam, or SkellyForge.
 
-| Module | Title | Focus |
-|--------|-------|-------|
-| 3120 | Overview | Architecture and concepts |
-| 3121 | Tracker Abstraction | BaseTracker ABC, creating custom trackers |
-| 3122 | Pose Estimation Models | MediaPipe, YOLO, model comparison |
-| 3123 | Output Formats | Keypoint data structures, coordinate systems |
+## Sub-Track Modules
 
-## Prerequisites
+- [3121 - Tracker Abstraction & Landmark Mappings](./3121-tracker-abstraction.md)
+- [3122 - Pose Models & Empirical Tradeoffs](./3122-pose-models.md)
+- [3123 - Dense Array Outputs & Hot-Path Performance](./3123-output-formats.md)
 
-- Completed [3100 - Technology Track Overview](../3100-tech-overview.md)
-- Python programming experience
-- Basic understanding of computer vision concepts
+## Next Steps
 
-## Deliverable
-
-**Quiz and Bot chat**
-
-Demonstrate understanding of SkellyTracker's role and the tracker abstraction pattern.
-
-```{seealso}
-- [SkellyTracker Repository](https://github.com/freemocap/skellytracker)
-- [SkellyTracker on PyPI](https://pypi.org/project/skellytracker/)
-```
+Begin with [3121 - Tracker Abstraction](./3121-tracker-abstraction.md).

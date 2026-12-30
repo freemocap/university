@@ -99,6 +99,9 @@ project:
               children:
                 - file: modules/3000-specialization/3200-science/3220-neuroscience/3220-neuroscience-overview.md
                 - file: modules/3000-specialization/3200-science/3220-neuroscience/3221-sensory-motor.md
+                - file: modules/3000-specialization/3200-science/3220-neuroscience/3222-vision-and-eye-tracking.md
+                - file: modules/3000-specialization/3200-science/3220-neuroscience/3223-locomotion-and-optic-flow.md
+                - file: modules/3000-specialization/3200-science/3220-neuroscience/3224-prediction-and-autonomic-regulation.md
         
         # 33xx - Art Track
         - title: "33xx: Art"

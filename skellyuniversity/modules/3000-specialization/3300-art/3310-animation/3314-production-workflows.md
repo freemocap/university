@@ -2,54 +2,29 @@
 title: "3314 - Production Workflows"
 module_id: "3314"
 level: 3310
-track: art
+track: art/animation
 ---
 
-# 3314 - Production Workflows
+# 3314 - Production Animation Workflows
 
 ```{note}
-This module covers end-to-end production workflows from motion capture to final rendered output.
+Combine real physical momentum captured with FreeMoCap alongside traditional animation principles—anticipation, exaggeration, follow-through, and camera storytelling—inside Blender.
 ```
 
 ## Learning Objectives
 
-- Plan and execute mocap-driven animation projects
-- Integrate mocap with keyframe animation
-- Set up scenes for rendering
-- Create polished final output
+- Layer hand-keyed stylization, facial performance, and finger polish on top of FreeMoCap body takes
+- Stitch multiple FreeMoCap takes seamlessly using Blender's NLA strips and pose blending
+- Render a short character animation clip showcasing clean contact weight and expressive staging
 
-## Topics Covered
+## Mocap as Creative Foundation, Not Final Output
 
-- Project planning for mocap animation
-- Combining mocap with hand-keyed animation
-- Multi-take management and library organization
-- Lighting and camera for animated scenes
-- Render settings and optimization
-- Compositing basics
-- Output formats and delivery
-- Collaboration workflows
-
-## Prerequisites
-
-- Completed [3313 - Motion Retargeting](./3313-retargeting.md)
+Raw motion capture captures real gravity and mass distribution—the hardest things to fake by hand—but raw real-life movement often reads slightly muted on stylized 3D characters. Professional animation workflows use FreeMoCap for **base weight, timing, and hip/COM physics**, then push silhouettes, hand poses, and timing beats artistically on additive NLA layers.
 
 ## Deliverable
 
-**Short animated sequence**
+**Short Character Animation Shot (`.blend` + `.mp4`):** Capture a 5–10 second expressive action in FreeMoCap, retarget it onto a rigged character in Blender, clean up foot contacts, add at least one stylized NLA polish pass, and render a lit camera shot.
 
-Create a short (10-30 second) animated piece:
-- Motion capture driven character
-- Basic scene setup
-- Rendered output (image sequence or video)
-- Documentation of production process
+## 🎉 Animation Sub-Track Complete!
 
-**Bot chat** reflecting on your production workflow.
-
-## 🎉 Animation Sub-Path Complete!
-
-Congratulations on completing the Animation specialization! You now have the skills to create motion capture driven character animation.
-
-Consider:
-- Creating a portfolio piece
-- Exploring the Video Game Design sub-path
-- Contributing to FreeMoCap's artistic community
+Explore [3320 - Game Development](../3320-gamedev/3320-gamedev-overview.md) to take your animations into real-time engines.

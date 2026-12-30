@@ -1,59 +1,27 @@
 ---
-title: "3323 - Unreal & Unity Integration"
+title: "3323 - Unreal and Unity Integration"
 module_id: "3323"
 level: 3320
-track: art
+track: art/gamedev
 ---
 
-# 3323 - Unreal & Unity Integration
+# 3323 - Unreal Engine & Unity Integration
 
 ```{note}
-This module covers integrating motion capture animations into Unreal Engine and Unity.
+Import baked FreeMoCap animations into Unreal Engine (IK Retargeter) and Unity (Humanoid Avatar) without scale explosions or rotated hips.
 ```
 
 ## Learning Objectives
 
-- Import mocap animations into Unreal and Unity
-- Work with each engine's animation systems
-- Set up character blueprints/prefabs
-- Understand engine-specific workflows
+- Configure Blender `FBX`/`USD` export settings for Unreal Engine (`centimeters`, `Z-up`) and Unity (`meters`, `Y-up`)
+- Map imported skeletons onto Unreal's **IK Rig / IK Retargeter** and Unity's **Humanoid Avatar**
+- Verify foot-IK contact and blend transitions inside engine animation blueprints/controllers
 
-## Topics Covered
+## Engine-Specific Gotchas
 
-### Unreal Engine
-- Animation import and retargeting
-- Animation Blueprints
-- Control Rig basics
-- Skeletal mesh setup
+- **Unreal Engine:** Uses **centimeters** internally—export from Blender at `1.0` metric scale with FBX *Apply Scalings: FBX Units Scale* (or USD meters) and map source/target chains in an **IK Rig** so FreeMoCap clips drive Unreal Mannequin or MetaHuman rigs cleanly.
+- **Unity:** Uses **Left-Handed Y-Up (meters)**—configure the imported rig's Animation Type as **Humanoid**, verify green bone mappings in the Avatar Inspector, and enable **Foot IK** on Animator states to suppress subtle residual foot slide.
 
-### Unity
-- Mecanim animation system
-- Avatar configuration
-- Animator Controller setup
-- Animation events
+## Next Steps
 
-### Comparison
-- Workflow differences
-- Performance considerations
-- When to choose which engine
-
-## Prerequisites
-
-- Completed [3322 - Godot Integration](./3322-godot-integration.md)
-- Basic familiarity with Unreal or Unity
-
-## Deliverable
-
-**Playable character in Unreal OR Unity**
-
-Create a project in your engine of choice with:
-- Imported mocap animation
-- Basic character setup
-- Animation state management
-
-**Bot chat** comparing engine approaches.
-
-```{seealso}
-- [Unreal Engine Animation](https://docs.unrealengine.com/5.0/en-US/animation-in-unreal-engine/)
-- [Unity Animation System](https://docs.unity3d.com/Manual/AnimationSection.html)
-```
+Continue to [3324 - Real-Time Applications](./3324-realtime-applications.md).

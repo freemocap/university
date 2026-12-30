@@ -1,73 +1,31 @@
 ---
-title: "3000 - Specialization Tracks Overview"
+title: "3000 - Specialization Overview"
 module_id: "3000"
 level: 3000
 track: specialization
 ---
 
-# 3000 - Specialization Tracks: Overview
+# 3000 - Specialization Tracks: Choose Your Adventure
 
 ```{note}
-Choose your adventure! This level offers specialized tracks based on your interests and goals.
+You've mastered recording, calibration, optical hygiene, and basic 3D exports. Level 3000 branches into three deep specialization tracks—pick the track that fires up your curiosity (or cross-train across all three!).
 ```
 
-## Learning Objectives
+## The Three Specialization Tracks
 
-- Understand the different specialization paths available
-- Identify which track aligns with your interests and goals
-- Begin your chosen specialization journey
+### 🔧 [3100 - Technology Track](./3100-technology/3100-tech-overview.md)
+For builders, software engineers, computer-vision hackers, and open-source contributors. Covers FreeMoCap v2's **fractal polyrepo pantheon** (`SkellyCam`, `SkellyTracker`, `SkellyForge`, `SkellyBlender`, `FreeMoCap Core`), zero-pickle shared-memory capture, detector-agnostic contracts, self-describing WebSockets, and the **Whiteboard Defense** standard for AI-assisted engineering.
 
-## Available Specialization Tracks
+### 🔬 [3200 - Science Track](./3200-science/3200-science-overview.md)
+For biomechanists, neuroscientists, clinicians (research use), coaches, and students. Grounded in Jon Matthis's **HMN24/HMN25** courses and **Aaron Cherian's Qualisys validation dissertation**, spanning SI metrology, balance/COM/BOS, jumping state spaces, gait validation, spinal CPGs, active eye tracking, and rough-terrain retinal optic flow.
 
-### 🔧 3100 - Technology Track
-
-Focus on the technical architecture and development of FreeMoCap and its component systems.
-
-**Good for:** Software developers, engineers, those interested in contributing to open-source development.
-
-[Begin Technology Track →](./3100-technology/3100-tech-overview.md)
-
----
-
-### 🔬 3200 - Science Track
-
-Focus on scientific applications of motion capture, including measurement, data analysis, and domain-specific applications.
-
-**Good for:** Researchers, scientists, clinicians, those interested in biomechanics or neuroscience.
-
-[Begin Science Track →](./3200-science/3200-science-overview.md)
-
----
-
-### 🎨 3300 - Art Track
-
-Focus on artistic applications including animation and video game design.
-
-**Good for:** Animators, game designers, digital artists, VFX professionals.
-
-[Begin Art Track →](./3300-art/3300-art-overview.md)
-
----
+### 🎨 [3300 - Art Track](./3300-art/3300-art-overview.md)
+For 3D animators, VFX artists, indie game developers, and performers. Focuses on moving clean FreeMoCap 3D skeletons through Blender for cleanup, rigging, character retargeting, and game-engine integration (Godot, Unreal, Unity, real-time streaming).
 
 ## Prerequisites
 
-- Completed all 1000-level modules
-- Completed all 2000-level modules
-
-## Choosing Your Path
-
-Consider these questions when choosing your track:
-
-- What drew you to motion capture in the first place?
-- What do you want to create or accomplish?
-- What skills do you want to develop?
-
-```{tip}
-You can explore multiple tracks! The tracks share foundational knowledge, so switching or combining paths is encouraged.
-```
+- Completed [2000–2005 Optimization Level](../2000-optimization/2000-overview.md)
 
 ## Deliverable
 
-**Quiz and Bot chat**
-
-Complete an interactive assessment to help identify which track(s) align best with your interests and goals.
+**Choose-Your-Adventure Bot Chat:** Reflect on which parts of Levels 1000–2000 grabbed your attention most—hardware/code, biomechanics/neuroscience, or 3D art/games—and map out your personal 3000-level path.
